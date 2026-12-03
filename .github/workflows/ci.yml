@@ -71,7 +71,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just gitleaks
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just typos zizmor actionlint shellcheck ruff lychee promtool
@@ -155,7 +155,7 @@ jobs:
           shared-key: rust-quality
           cache-bin: "false"
           save-if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just cargo-nextest typos github:Boshen/cargo-shear github:oasdiff/oasdiff npm:@redocly/cli
@@ -256,12 +256,12 @@ jobs:
           persist-credentials: false
       - name: Dependency review
         if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
           comment-summary-in-pr: never
       - uses: ./.github/actions/rust-toolchain # zizmor: ignore[self-repository]
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just cargo-deny
@@ -288,7 +288,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - uses: ./.github/actions/rust-toolchain # zizmor: ignore[self-repository]
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just buf
@@ -325,7 +325,7 @@ jobs:
           shared-key: integration
           cache-bin: "false"
           save-if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just cargo-nextest
@@ -386,7 +386,7 @@ jobs:
           shared-key: integration
           cache-bin: "false"
           save-if: "false"
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just
@@ -405,7 +405,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just
@@ -456,7 +456,7 @@ jobs:
           cache-bin: "false"
           shared-key: rust-quality
           save-if: "false"
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just
@@ -495,7 +495,7 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just
@@ -534,7 +534,7 @@ jobs:
           shared-key: rust-quality
           cache-bin: "false"
           save-if: "false"
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10 # zizmor: ignore[cache-poisoning]
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.2.10 # zizmor: ignore[cache-poisoning]
         with:
           version: "2026.11.10"
           install_args: just cargo-nextest
