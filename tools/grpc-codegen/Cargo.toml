@@ -9,7 +9,7 @@ publish = false
 [workspace]
 
 [dependencies]
-anyhow = { version = "=1.0.104", default-features = false, features = ["std"] }
+anyhow = { version = "=1.0.105", default-features = false, features = ["std"] }
 prost = { version = "=0.14.6", default-features = false, features = ["std"] }
 prost-types = { version = "=0.14.6", default-features = false, features = ["std"] }
 tonic-prost-build = { version = "=0.14.8", default-features = false, features = ["cleanup-markdown"] }
