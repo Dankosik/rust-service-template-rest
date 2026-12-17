@@ -58,7 +58,7 @@ services:
   # template:end messaging:compose-nats-service
   # template:begin cache:compose-valkey-service
   valkey:
-    image: valkey/valkey:9.1.3-alpine@sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b
+    image: valkey/valkey:9.2.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
     ports:
       - "${VALKEY_PORT:-6379}:6379"
     healthcheck:
@@ -75,7 +75,7 @@ services:
   # is a bucket of the root account, so `template-bucket` exists before the
   # gateway listens: the client never creates a bucket.
   versitygw:
-    image: versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5
+    image: versity/versitygw:v1.12.0@sha256:6c597c8e9f7aa4ea25ebc1c414349949d1b385a08eac84705e1ec2a876bb8158
     entrypoint:
       - /bin/sh
       - -c
@@ -95,7 +95,7 @@ services:
   # template:end object-storage:compose-versitygw-service
   # template:begin outbound-auth:compose-keycloak-service
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2-3@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+    image: quay.io/keycloak/keycloak:26.8.3-0@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
     profiles: ["oauth"]
     command: ["start-dev"]
     environment:
@@ -106,7 +106,7 @@ services:
   # template:end outbound-auth:compose-keycloak-service
   # template:begin clickhouse:compose-clickhouse-service
   clickhouse:
-    image: clickhouse/clickhouse-server:26.8.43.13-alpine@sha256:6ae15a7f92842be5c16c77fb8cb099f3527630b2571666ccd97a983c0eab2402
+    image: clickhouse/clickhouse-server:26.11.15.10-alpine@sha256:a46d49a26bb26c83b3f5e69c8bdf00e07120fc694572f9ff63ae9b0ac7a21268
     environment:
       CLICKHOUSE_DB: app
       CLICKHOUSE_USER: app
@@ -127,7 +127,7 @@ services:
   # template:end clickhouse:compose-clickhouse-service
   # template:begin temporal:compose-temporal-service
   temporal:
-    image: temporalio/temporal:1.10.1@sha256:b228dadf9cdb6c7c02a1394b89dd76f827aac9760e458fce42f0899a10141225
+    image: temporalio/temporal:1.10.2@sha256:ab03d4a30532dab7c630599232e4c85b860e8bc874e0d3cb839855d7c373ac00
     command: ["server", "start-dev", "--ip", "0.0.0.0"]
     ports:
       - "${TEMPORAL_PORT:-7233}:7233"
